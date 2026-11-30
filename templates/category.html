@@ -1,0 +1,12 @@
+{# One category and its articles. #}
+{% extends "base.html" %}
+
+{% block title %} – {{ category }}{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1>{{ _('Category') }}: {{ category }}</h1>
+</header>
+
+{% include "partial/article_list.html" %}
+{% endblock %}

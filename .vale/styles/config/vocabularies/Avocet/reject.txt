@@ -1,0 +1,2 @@
+# Words that are wrong here, whatever the dictionary says.
+# One regular expression per line.

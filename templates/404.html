@@ -1,0 +1,16 @@
+{# Served by the host for a path that does not exist. #}
+{% extends "base.html" %}
+
+{% block title %} – {{ _('Page not found') }}{% endblock %}
+
+{% block content %}
+<div class="not-found">
+  <h1>{{ _('Page not found') }}</h1>
+  <p>
+    {{ _('Nothing lives at this address. It may have moved, or it may never have existed.') }}
+  </p>
+  <p>
+    <a class="btn" href="{{ SITEURL }}/">{{ _('Back to the first page') }}</a>
+  </p>
+</div>
+{% endblock %}

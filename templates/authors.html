@@ -1,0 +1,19 @@
+{# Every author with their article count. #}
+{% extends "base.html" %}
+
+{% block title %} – {{ _('Authors') }}{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1>{{ _('Authors') }}</h1>
+</header>
+
+<ul class="archive-list">
+  {% for author, author_articles in authors %}
+  <li>
+    <a href="{{ SITEURL }}/{{ author.url }}">{{ author }}</a>
+    <span class="count">({{ author_articles|count }})</span>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

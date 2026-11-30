@@ -1,0 +1,17 @@
+# Product names and technical terms the built-in dictionary does not know.
+Avocet
+Pelican
+Jinja
+Pygments
+Codeberg
+Python
+GitHub
+JavaScript
+Markdown
+HTML
+CSS
+SVG
+woff2
+Recurvirostra
+americana
+avosetta

@@ -1,0 +1,77 @@
+{#- Sidebar: logo, title, page and link menu, social icons. -#}
+{% set icon_map = {
+  'github': 'github', 'github-alt': 'github', 'codeberg': 'codeberg',
+  'gitlab': 'gitlab', 'mastodon': 'mastodon', 'matrix': 'matrix',
+  'reddit': 'reddit', 'youtube': 'youtube',
+  'twitter': 'x', 'x': 'x', 'bluesky': 'bluesky', 'rss': 'rss',
+  'email': 'envelope', 'mail': 'envelope', 'envelope': 'envelope', 'at': 'envelope'
+} %}
+{% set rel_me = ['mastodon', 'matrix', 'github', 'codeberg', 'gitlab',
+                 'reddit', 'youtube', 'x', 'twitter', 'bluesky'] %}
+{% set show_pages = pages and DISPLAY_PAGES_ON_MENU %}
+{% set menu_pages = pages|sort(attribute=PAGES_SORT_ATTRIBUTE) if PAGES_SORT_ATTRIBUTE else pages %}
+{% set show_archives = 'archives' in DIRECT_TEMPLATES %}
+{% set show_tags = 'tags' in DIRECT_TEMPLATES %}
+{% set archives_url = ARCHIVES_URL|default('archives.html') %}
+{% set tags_url = TAGS_URL|default('tags.html') %}
+
+<aside id="sidebar">
+  <div class="sidebar-inner">
+    {% if SITELOGO %}
+    <a href="{{ SITEURL }}/" class="site-logo-link">
+      <img class="site-logo" src="{{ SITELOGO }}" alt="{{ SITETITLE|default(SITENAME) }}">
+    </a>
+    {% endif %}
+
+    <h1 class="site-title"><a href="{{ SITEURL }}/">{{ SITETITLE|default(SITENAME) }}</a></h1>
+
+    {% if SITESUBTITLE %}
+    <p class="site-subtitle">{{ SITESUBTITLE }}</p>
+    {% endif %}
+
+    {% if show_pages or show_archives or show_tags or LINKS %}
+    {# Page links, then Archives and Tags, then external links. #}
+    <nav aria-label="{{ _('Menu') }}">
+      <ul>
+        {% if show_pages %}
+        {% for item in menu_pages %}
+        <li><a href="{{ SITEURL }}/{{ item.url }}">{{ item.title }}</a></li>
+        {% endfor %}
+        {% endif %}
+
+        {% if show_archives %}
+        <li><a href="{{ SITEURL }}/{{ archives_url }}">{{ _('Archives') }}</a></li>
+        {% endif %}
+        {% if show_tags %}
+        <li><a href="{{ SITEURL }}/{{ tags_url }}">{{ _('Tags') }}</a></li>
+        {% endif %}
+
+        {% for title, url in LINKS %}
+        <li><a href="{{ url }}">{{ title }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    {% endif %}
+
+    {% if SOCIAL %}
+    {# One chip per network; the icon comes from the sprite. #}
+    <ul class="social">
+      {% for network, url in SOCIAL %}
+      {% set symbol = icon_map.get(network|lower) %}
+      <li>
+        <a href="{{ url }}" data-network="{{ network|lower }}"
+           {% if network|lower in rel_me %}rel="me"{% endif %}
+           title="{{ network }}">
+          {% if symbol %}
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-{{ symbol }}"></use></svg>
+          <span class="visually-hidden">{{ network }}</span>
+          {% else %}
+          <span class="social-fallback">{{ network }}</span>
+          {% endif %}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</aside>

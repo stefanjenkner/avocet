@@ -1,0 +1,45 @@
+# Hooks run on every commit. Install both types once with:
+#
+#   pre-commit install --install-hooks
+#
+# `default_install_hook_types` below makes that install the commit-msg hook too.
+default_install_hook_types:
+  - pre-commit
+  - commit-msg
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-merge-conflict
+      - id: mixed-line-ending
+        args: [--fix=lf]
+
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v4.5.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+        args: [--strict]
+
+  - repo: https://github.com/vale-cli/vale
+    rev: v3.29.0
+    hooks:
+      - id: vale
+        files: \.md$
+        args: [--output=line]
+
+  - repo: local
+    hooks:
+      # Validate whatever is currently in example/output. The hook does not
+      # rebuild the site; CI builds it fresh before running the same check.
+      - id: html-validate
+        name: html-validate
+        entry: html-validate example/output
+        language: node
+        language_version: system
+        additional_dependencies: ["html-validate@11.25.0"]
+        pass_filenames: false
+        always_run: true

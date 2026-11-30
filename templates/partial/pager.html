@@ -1,0 +1,17 @@
+{# Older and newer links, only where this page has them. #}
+{% if DEFAULT_PAGINATION and articles_page.has_other_pages() %}
+<nav class="pagination" aria-label="{{ _('Pagination') }}">
+  {% if articles_page.number > 1 %}
+  <a class="btn" href="{{ SITEURL }}/{{ articles_previous_page.url }}" rel="prev">
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-left"></use></svg>
+    {{ _('Newer posts') }}
+  </a>
+  {% endif %}
+  {% if articles_page.number < articles_page.paginator.num_pages %}
+  <a class="btn" href="{{ SITEURL }}/{{ articles_next_page.url }}" rel="next">
+    {{ _('Older posts') }}
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg>
+  </a>
+  {% endif %}
+</nav>
+{% endif %}

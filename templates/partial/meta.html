@@ -1,0 +1,83 @@
+{# Description, canonical URL, Open Graph and JSON-LD. #}
+{% set canonical_path = output_file|default('index.html') %}
+{% set canonical_url = SITEURL ~ '/' ~ ('' if canonical_path == 'index.html' else canonical_path) %}
+
+{% if SITEDESCRIPTION %}
+<meta name="description" content="{{ SITEDESCRIPTION }}">
+{% endif %}
+<meta name="author" content="{{ AUTHOR }}">
+<meta name="theme-color" content="#333333">
+
+{% if output_file|default('') == '404.html' %}
+<meta name="robots" content="noindex">
+{% endif %}
+
+{% if SITEURL and REL_CANONICAL|default(true) %}
+<link rel="canonical" href="{{ canonical_url }}">
+{% endif %}
+
+{% if article %}
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ article.title|striptags }}">
+<meta property="og:description" content="{{ article.summary|striptags|truncate(200) }}">
+<meta property="article:published_time" content="{{ article.date.isoformat() }}">
+  {% if article.modified %}
+<meta property="article:modified_time" content="{{ article.modified.isoformat() }}">
+  {% endif %}
+  {% if article.tags %}
+  {% for tag in article.tags %}
+<meta property="article:tag" content="{{ tag }}">
+  {% endfor %}
+  {% endif %}
+{% elif page %}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ page.title|striptags }}">
+{% else %}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ SITENAME }}">
+{% endif %}
+
+<meta property="og:site_name" content="{{ SITENAME }}">
+{% if SITEURL %}
+<meta property="og:url" content="{{ canonical_url }}">
+{% endif %}
+{% if SITEDESCRIPTION %}
+<meta property="og:description" content="{{ SITEDESCRIPTION }}">
+{% endif %}
+{% if SITELOGO %}
+{% set og_image = SITEURL ~ SITELOGO if SITELOGO.startswith('/') and SITEURL else SITELOGO %}
+<meta property="og:image" content="{{ og_image }}">
+{% endif %}
+
+<meta name="twitter:card" content="summary_large_image">
+{% if TWITTER_USERNAME %}
+<meta name="twitter:site" content="@{{ TWITTER_USERNAME }}">
+{% endif %}
+
+<script type="application/ld+json">
+{% if article %}
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ article.title|striptags|tojson }},
+  "datePublished": {{ article.date.isoformat()|tojson }},
+  "dateModified": {{ (article.modified or article.date).isoformat()|tojson }},
+  "author": {
+    "@type": "Person",
+    "name": {{ (article.author.name if article.author else AUTHOR)|tojson }}
+  },
+  "publisher": {"@type": "Organization", "name": {{ SITENAME|tojson }}},
+  "mainEntityOfPage": {{ canonical_url|tojson }}
+  {% if article.summary %},
+  "description": {{ article.summary|striptags|truncate(200)|tojson }}
+  {% endif %}
+}
+{% else %}
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": {{ SITENAME|tojson }},
+  "url": {{ (SITEURL ~ '/')|tojson }}
+}
+{% endif %}
+</script>

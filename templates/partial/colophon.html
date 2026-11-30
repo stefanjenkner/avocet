@@ -1,0 +1,14 @@
+{# Copyright line. #}
+<footer class="site-footer">
+  <p>
+    {% if COPYRIGHT_HOLDER %}
+    &copy; {{ COPYRIGHT_YEAR|default('') }} {{ COPYRIGHT_HOLDER }}.
+    {% elif AUTHOR %}
+    &copy; {{ COPYRIGHT_YEAR|default('') }} {{ AUTHOR }}.
+    {% endif %}
+    {{ _('Built with') }}
+    <a href="https://getpelican.com" target="_blank" rel="noopener">Pelican</a>
+    {{ _('and') }}
+    <a href="https://github.com/stefanjenkner/avocet" target="_blank" rel="noopener">Avocet</a>.
+  </p>
+</footer>

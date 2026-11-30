@@ -1,0 +1,32 @@
+{# One entry per article on this page, then the pager. #}
+{% for article in articles_page.object_list %}
+{% set show_tags = article.tags and not HOME_HIDE_TAGS %}
+<article class="listing-item">
+  <header>
+    <h2><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h2>
+    <p class="meta">
+      <time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
+      {{ _('in') }}
+      <a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>
+      {% if show_tags %}
+      &#8226;
+      {% for tag in article.tags %}
+      <a href="{{ SITEURL }}/{{ tag.url }}">#{{ tag }}</a>
+      {% endfor %}
+      {% endif %}
+    </p>
+  </header>
+
+  {% if article.summary and article.summary|striptags|trim %}
+  <div class="summary prose">{{ article.summary }}</div>
+  <p class="read-more">
+    <a class="btn" href="{{ SITEURL }}/{{ article.url }}">{{ _('Continue reading') }}</a>
+  </p>
+  {% else %}
+  <div class="prose">{{ article.content }}</div>
+  {% endif %}
+</article>
+{% if not loop.last %}<hr>{% endif %}
+{% endfor %}
+
+{% include "partial/pager.html" %}
